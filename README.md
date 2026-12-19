@@ -1,1 +1,74 @@
-# lunaciro.github.io
+# Lunaciro site
+
+Coming-soon landing page for [Lunaciro](https://lunaciro.com): games, tools, and creative projects. Built with Vite, React and TypeScript, deployed to GitHub Pages.
+
+## Commands
+
+Requires Node 22+ and [pnpm](https://pnpm.io).
+
+| Command             | What it does                   |
+| ------------------- | ------------------------------ |
+| `pnpm install`      | Install dependencies           |
+| `pnpm dev`          | Start the dev server           |
+| `pnpm build`        | Typecheck and build to `dist/` |
+| `pnpm preview`      | Serve the production build     |
+| `pnpm lint`         | ESLint                         |
+| `pnpm format`       | Prettier (write)               |
+| `pnpm format:check` | Prettier (check)               |
+| `pnpm typecheck`    | `tsc -b`                       |
+| `pnpm test`         | Vitest                         |
+
+## Layout
+
+```
+index.html              SEO / Open Graph tags, <noscript> fallback
+public/                 static files served as-is: assets/, CNAME, manifest, icons
+src/site.config.ts      site URL, GitHub link, contact email, Substack embed settings
+src/styles/             tokens.css (brand variables, Jost fonts), base.css
+src/components/         Header, Intro, SignupEmbed, Footer, PlanetBackdrop
+docs/                   adding-a-page.md, design spec and implementation plan
+```
+
+## Deploying
+
+Pushes to `main` run `.github/workflows/deploy.yml` (lint, format check, typecheck, test, build, deploy). Pull requests run `ci.yml`.
+
+One-time setup:
+
+1. Repo **Settings → Pages → Source: GitHub Actions**.
+2. Point DNS for `lunaciro.com` at GitHub Pages (`public/CNAME` already names the domain) and enable "Enforce HTTPS".
+
+## Before going live
+
+- In `src/site.config.ts`, replace `[YOUR-ORG]` (GitHub link) and `[CONTACT EMAIL]`. The deploy workflow fails its test step until you do.
+- Check the Substack embed on the page. It uses `light: true`. If the text inside is hard to read on the navy background, set it to `false` (Substack styles the inside of the embed, so the page can't).
+- After deploying, test the share preview with a link-preview tool. It uses `public/assets/social/og-image.png`.
+
+## Brand
+
+Assets live in `public/assets/`:
+
+- `logo/` SVG logos (text outlined, no font needed) and `logo/png/` transparent exports.
+- `banner/` Luna & Ciro constellation art and a 1920x1080 hero image (no text).
+- `social/og-image.png` 1200x630 link preview.
+- `icons/` favicon, apple-touch-icon, 192/512 and maskable 512.
+
+Logo variants:
+
+- `on-dark`: gold crescent, ivory star and text. Primary logo, for navy or dark backgrounds.
+- `on-light`: navy crescent and text, deep-gold star. For white or light backgrounds.
+- `gold`: all soft gold, for a single-colour look on dark backgrounds.
+
+Shapes: `mark` (crescent + star), `logo-horizontal`, `logo-stacked`, `wordmark` (text only).
+
+| Name                          | Hex       |
+| ----------------------------- | --------- |
+| Deep Navy                     | `#0B0F1B` |
+| Slate Blue                    | `#2A3348` |
+| Muted Lavender                | `#726B9A` |
+| Light lavender (text)         | `#C9C3DA` |
+| Warm Ivory                    | `#F6E6C8` |
+| Soft Gold                     | `#D2B57E` |
+| Deep Gold (light backgrounds) | `#A8843F` |
+
+Typeface: Jost (SIL Open Font License 1.1), self-hosted. Headlines use weight 300 with wide letter spacing (0.22em for the hero, 0.42em in the logo).
