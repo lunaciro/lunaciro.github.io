@@ -33,10 +33,12 @@ docs/                   adding-a-page.md, design spec and implementation plan
 
 Pushes to `main` run `.github/workflows/deploy.yml` (lint, format check, typecheck, test, build, deploy). Pull requests run `ci.yml`.
 
-One-time setup:
+One-time setup, **before the first merge to `main`**:
 
-1. Repo **Settings → Pages → Source: GitHub Actions**.
-2. Point DNS for `lunaciro.com` at GitHub Pages (`public/CNAME` already names the domain) and enable "Enforce HTTPS".
+1. Repo **Settings → Pages → Source: GitHub Actions**. Pages may currently be set to serve the `main` branch directly. Merging before switching would publish the raw source, which is a blank page.
+2. Replace the placeholders in `src/site.config.ts` (see below), or expect the first deploy to fail its test step.
+3. **Settings → Pages → Custom domain: `lunaciro.com`**. GitHub ignores `public/CNAME` for Actions deploys, so the domain must be set here. The file is harmless to keep.
+4. Point DNS for `lunaciro.com` at GitHub Pages and enable "Enforce HTTPS".
 
 ## Before going live
 
