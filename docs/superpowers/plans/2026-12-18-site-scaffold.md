@@ -58,11 +58,13 @@ README.md, docs/adding-a-page.md
 ### Task 1: Project foundation and tooling
 
 **Files:**
+
 - Create: `package.json`, `.nvmrc`, `.gitignore`, `.prettierrc.json`, `eslint.config.js`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `vitest.setup.ts`, `src/main.tsx`, `src/App.tsx`, `src/App.test.tsx`
 - Create: `index.html` (minimal for now; Task 2 fills it out)
 - Copy: `/tmp/lunaciro-extract/{assets,favicon.ico,site.webmanifest}` into `public/`
 
 **Interfaces:**
+
 - Produces: pnpm scripts `dev`, `build` (`tsc -b && vite build`), `preview`, `lint`, `format`, `format:check`, `typecheck`, `test` (`vitest run`); `export default function App(): JSX.Element`.
 
 - [ ] **Step 1:** Scaffold with `pnpm create vite . --template react-ts` (answer prompts to keep the existing `.git`, `README.md` is replaced later), then `corepack enable` and `pnpm install`. Add `packageManager`, `engines.node >=22`, `.nvmrc` (`22`), `"private": true`.
@@ -79,14 +81,18 @@ README.md, docs/adding-a-page.md
 ### Task 2: Site config, design tokens, and document shell
 
 **Files:**
+
 - Create: `src/site.config.ts`, `src/site.config.test.ts`, `src/styles/tokens.css`, `src/styles/base.css`, `public/CNAME`, `public/robots.txt`
 - Modify: `index.html`, `src/main.tsx`, `public/site.webmanifest` (no change expected; paths already root-relative)
 
 **Interfaces:**
+
 - Produces:
   ```ts
   export interface SiteConfig {
-    url: string; githubUrl: string; contactEmail: string;
+    url: string;
+    githubUrl: string;
+    contactEmail: string;
     substack: { baseUrl: string; transparent: boolean; light: boolean };
   }
   export const siteConfig: SiteConfig;
@@ -108,10 +114,12 @@ README.md, docs/adding-a-page.md
 ### Task 3: Page components
 
 **Files:**
+
 - Create: `src/components/Header.tsx`, `Intro.tsx`, `SignupEmbed.tsx`, `Footer.tsx`, `PlanetBackdrop.tsx`, matching `*.css`, and `src/components/components.test.tsx`
 - Modify: `src/App.tsx`, `src/App.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `siteConfig`, `buildSubstackEmbedUrl` from `src/site.config.ts`.
 - Produces: default-exported components `Header()`, `Intro()` (eyebrow, h1, rule, slogan, lede, renders `<SignupEmbed />`), `SignupEmbed()`, `Footer()`, `PlanetBackdrop()` (planet div, aria-hidden, and the `.cats` constellation img with `alt=""`), none taking props.
 - `App` structure: `.page` wrapper → `PlanetBackdrop`, `Header`, `<main className="wrap">` with `Intro`, `Footer`.
@@ -133,6 +141,7 @@ README.md, docs/adding-a-page.md
 ### Task 4: CI, deployment, and docs
 
 **Files:**
+
 - Create: `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `docs/adding-a-page.md`
 - Modify: `README.md`
 
