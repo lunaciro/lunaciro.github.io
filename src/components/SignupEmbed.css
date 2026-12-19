@@ -1,0 +1,19 @@
+.signup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+.signup p {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.signup iframe {
+  display: block;
+  width: 480px;
+  max-width: 100%;
+  height: 320px;
+  border: 0;
+  background: transparent;
+}

@@ -1,0 +1,37 @@
+.planet {
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  right: -560px;
+  top: -420px;
+  background: radial-gradient(circle at 30% 70%, #3a3760 0%, #232643 45%, #11152a 75%);
+  box-shadow:
+    -18px 22px 70px rgba(210, 181, 126, 0.2),
+    inset 14px -10px 30px rgba(246, 230, 200, 0.1);
+  pointer-events: none;
+}
+.cats {
+  position: absolute;
+  right: -22%;
+  top: 50px;
+  width: 1250px;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 760px) {
+  .planet {
+    width: 640px;
+    height: 640px;
+    right: -380px;
+    top: -260px;
+  }
+  .cats {
+    width: 900px;
+    right: -70%;
+    top: 40px;
+    opacity: 0.45;
+  }
+}
