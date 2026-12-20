@@ -1,0 +1,12 @@
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+.site-header img {
+  height: 30px;
+  width: auto;
+  display: block;
+}

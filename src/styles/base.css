@@ -1,0 +1,40 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--navy);
+}
+body {
+  color: var(--ivory);
+  font-family:
+    Jost,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--muted);
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  color: var(--gold);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

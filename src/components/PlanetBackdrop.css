@@ -1,0 +1,54 @@
+.planet {
+  position: absolute;
+  --size: clamp(760px, 50vw, 1000px);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  right: calc(var(--size) * -0.38);
+  top: calc(var(--size) * -0.33);
+  background: radial-gradient(circle at 30% 70%, #3a3760 0%, #232643 45%, #11152a 75%);
+  box-shadow:
+    -18px 22px 70px rgba(210, 181, 126, 0.2),
+    inset 14px -10px 30px rgba(246, 230, 200, 0.1);
+  pointer-events: none;
+}
+.cats {
+  position: absolute;
+  right: -4%;
+  top: 50px;
+  width: min(1200px, 62vw);
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+/* Keeps the text on a clean dark background where the art reaches towards it. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 15, 27, 0.94) 0%,
+    rgba(11, 15, 27, 0.85) 38%,
+    rgba(11, 15, 27, 0) 64%
+  );
+}
+@media (max-width: 760px) {
+  .scrim {
+    background: linear-gradient(180deg, rgba(11, 15, 27, 0.55) 0%, rgba(11, 15, 27, 0.85) 100%);
+  }
+  .planet {
+    width: 640px;
+    height: 640px;
+    right: -380px;
+    top: -260px;
+  }
+  .cats {
+    width: 900px;
+    right: -70%;
+    top: 40px;
+    opacity: 0.45;
+  }
+}
