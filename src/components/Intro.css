@@ -1,32 +1,8 @@
 .intro {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-.intro-title,
-.intro-copy {
   max-width: 600px;
   display: flex;
   flex-direction: column;
   gap: 26px;
-}
-.intro-body {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-/* Wide screens: copy and signup sit side by side, lower on the page. */
-@media (min-width: 1500px) {
-  .intro-body {
-    display: grid;
-    grid-template-columns: minmax(0, 600px) 480px;
-    column-gap: clamp(48px, 6vw, 120px);
-    align-items: start;
-    margin-top: clamp(24px, 6vh, 80px);
-  }
-  .intro-body .signup {
-    margin-top: 0;
-  }
 }
 .eyebrow {
   margin: 0;
