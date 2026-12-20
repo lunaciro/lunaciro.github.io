@@ -23,9 +23,9 @@ Requires Node 22+ and [pnpm](https://pnpm.io).
 ```
 index.html              SEO / Open Graph tags, <noscript> fallback
 public/                 static files served as-is: assets/, CNAME, manifest, icons
-src/site.config.ts      site URL, GitHub link, contact email, Substack embed settings
+src/site.config.ts      site URL, GitHub link, contact email, Substack subscribe URL
 src/styles/             tokens.css (brand variables, Jost fonts), base.css
-src/components/         Header, Intro, SignupEmbed, Footer, PlanetBackdrop
+src/components/         Header, Intro, SignupForm, Footer, PlanetBackdrop
 docs/                   adding-a-page.md, design spec and implementation plan
 ```
 
@@ -43,7 +43,7 @@ One-time setup, **before the first merge to `main`**:
 ## Before going live
 
 - `src/site.config.ts` holds the GitHub link and contact email. The deploy workflow fails its test step if either goes back to a `[PLACEHOLDER]` value.
-- Check the Substack embed on the page. It uses `light: true`. If the text inside is hard to read on the navy background, set it to `false` (Substack styles the inside of the embed, so the page can't).
+- Try the signup form once on the live site. It is a plain form that sends the email to `https://lunaciro.substack.com/subscribe?email=...`, so confirm Substack pre-fills the address on its subscribe page.
 - After deploying, test the share preview with a link-preview tool. It uses `public/assets/social/og-image.png`.
 
 ## Brand

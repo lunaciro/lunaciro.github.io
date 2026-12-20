@@ -1,4 +1,4 @@
-import SignupEmbed from './SignupEmbed';
+import SignupForm from './SignupForm';
 import './Intro.css';
 
 export default function Intro() {
@@ -13,7 +13,7 @@ export default function Intro() {
         source where it makes sense, and never designed to frustrate you into paying. Our first
         projects are on their way.
       </p>
-      <SignupEmbed />
+      <SignupForm />
     </div>
   );
 }

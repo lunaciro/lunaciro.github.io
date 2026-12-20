@@ -2,7 +2,7 @@ export interface SiteConfig {
   url: string;
   githubUrl: string;
   contactEmail: string;
-  substack: { baseUrl: string; transparent: boolean; light: boolean };
+  substack: { subscribeUrl: string };
 }
 
 export const siteConfig: SiteConfig = {
@@ -10,18 +10,7 @@ export const siteConfig: SiteConfig = {
   githubUrl: 'https://github.com/lunaciro',
   contactEmail: 'hello@lunaciro.com',
   substack: {
-    baseUrl: 'https://lunaciro.substack.com/embed',
-    transparent: true,
-    // Substack styles the inside of the embed. If its text is hard to read on the navy
-    // background, set this to false.
-    light: true,
+    // The signup form submits the visitor's email here (GET ?email=...).
+    subscribeUrl: 'https://lunaciro.substack.com/subscribe',
   },
 };
-
-export function buildSubstackEmbedUrl(substack: SiteConfig['substack']): string {
-  const params = new URLSearchParams();
-  if (substack.transparent) params.set('transparent', '1');
-  if (substack.light) params.set('light', '1');
-  const query = params.toString();
-  return query ? `${substack.baseUrl}?${query}` : substack.baseUrl;
-}

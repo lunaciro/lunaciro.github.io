@@ -11,6 +11,7 @@ export default function PlanetBackdrop() {
         width={1360}
         height={920}
       />
+      <div className="scrim" aria-hidden="true" />
     </>
   );
 }

@@ -1,12 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import App from '../App';
-import { buildSubstackEmbedUrl, siteConfig } from '../site.config';
+import { siteConfig } from '../site.config';
 import Footer from './Footer';
 import Header from './Header';
 import Intro from './Intro';
 import PlanetBackdrop from './PlanetBackdrop';
-import SignupEmbed from './SignupEmbed';
+import SignupForm from './SignupForm';
 
 describe('Header', () => {
   it('links home with the logo', () => {
@@ -26,13 +26,26 @@ describe('Intro', () => {
   });
 });
 
-describe('SignupEmbed', () => {
-  it('embeds Substack with the configured url, lazily, labelled by the visible label', () => {
-    render(<SignupEmbed />);
-    const frame = screen.getByTitle('Subscribe to Lunaciro on Substack');
-    expect(frame).toHaveAttribute('src', buildSubstackEmbedUrl(siteConfig.substack));
-    expect(frame).toHaveAttribute('loading', 'lazy');
-    expect(screen.getByLabelText('Hear when we launch')).toBe(frame);
+describe('SignupForm', () => {
+  it('is a plain GET form that hands the email to the Substack subscribe page', () => {
+    render(<SignupForm />);
+    const form = screen.getByRole('form', { name: 'Hear when we launch' });
+    expect(form).toHaveAttribute('action', siteConfig.substack.subscribeUrl);
+    expect(form).toHaveAttribute('method', 'get');
+  });
+
+  it('has a required email field and a Subscribe button', () => {
+    render(<SignupForm />);
+    const email = screen.getByLabelText('Email address');
+    expect(email).toHaveAttribute('type', 'email');
+    expect(email).toHaveAttribute('name', 'email');
+    expect(email).toBeRequired();
+    expect(screen.getByRole('button', { name: 'Subscribe' })).toHaveAttribute('type', 'submit');
+  });
+
+  it('no longer embeds the Substack iframe', () => {
+    const { container } = render(<SignupForm />);
+    expect(container.querySelector('iframe')).toBeNull();
   });
 });
 
@@ -60,6 +73,11 @@ describe('PlanetBackdrop', () => {
     const cats = container.querySelector('img.cats');
     expect(cats).toHaveAttribute('src', '/assets/banner/lunaciro-constellation.svg');
     expect(cats).toHaveAttribute('alt', '');
+  });
+
+  it('puts a decorative dark scrim between the art and the text', () => {
+    const { container } = render(<PlanetBackdrop />);
+    expect(container.querySelector('.scrim')).toHaveAttribute('aria-hidden', 'true');
   });
 });
 
