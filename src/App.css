@@ -10,10 +10,10 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding-left: 40px;
-  padding-right: 40px;
+  /* The backdrop art is pinned to the window edge, so content hugs the left edge too:
+     40px at 1280px wide, growing with the window up to 96px. */
+  padding-left: clamp(40px, 3.125vw, 96px);
+  padding-right: clamp(40px, 3.125vw, 96px);
 }
 .page > main {
   flex: 1;
