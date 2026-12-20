@@ -7,10 +7,8 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   url: 'https://lunaciro.com',
-  // TODO: replace before launch
-  githubUrl: 'https://github.com/[YOUR-ORG]',
-  // TODO: replace before launch
-  contactEmail: '[CONTACT EMAIL]',
+  githubUrl: 'https://github.com/lunaciro',
+  contactEmail: 'hello@lunaciro.com',
   substack: {
     baseUrl: 'https://lunaciro.substack.com/embed',
     transparent: true,

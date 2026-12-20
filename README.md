@@ -36,13 +36,13 @@ Pushes to `main` run `.github/workflows/deploy.yml` (lint, format check, typeche
 One-time setup, **before the first merge to `main`**:
 
 1. Repo **Settings → Pages → Source: GitHub Actions**. Pages may currently be set to serve the `main` branch directly. Merging before switching would publish the raw source, which is a blank page.
-2. Replace the placeholders in `src/site.config.ts` (see below), or expect the first deploy to fail its test step.
+2. Make sure `src/site.config.ts` has no `[PLACEHOLDER]` values left, or the first deploy fails its test step.
 3. **Settings → Pages → Custom domain: `lunaciro.com`**. GitHub ignores `public/CNAME` for Actions deploys, so the domain must be set here. The file is harmless to keep.
 4. Point DNS for `lunaciro.com` at GitHub Pages and enable "Enforce HTTPS".
 
 ## Before going live
 
-- In `src/site.config.ts`, replace `[YOUR-ORG]` (GitHub link) and `[CONTACT EMAIL]`. The deploy workflow fails its test step until you do.
+- `src/site.config.ts` holds the GitHub link and contact email. The deploy workflow fails its test step if either goes back to a `[PLACEHOLDER]` value.
 - Check the Substack embed on the page. It uses `light: true`. If the text inside is hard to read on the navy background, set it to `false` (Substack styles the inside of the embed, so the page can't).
 - After deploying, test the share preview with a link-preview tool. It uses `public/assets/social/og-image.png`.
 
