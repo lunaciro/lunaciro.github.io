@@ -4,7 +4,7 @@ import './Footer.css';
 export default function Footer() {
   return (
     <footer className="site-footer wrap">
-      <span>Named for Luna and Ciro, our two cats.</span>
+      <span>Named after our cats, Luna and Ciro.</span>
       <nav aria-label="Footer">
         <a href={siteConfig.githubUrl}>GitHub</a>
         <a href={`mailto:${siteConfig.contactEmail}`}>Contact</a>

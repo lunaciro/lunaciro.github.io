@@ -9,7 +9,7 @@ export default function SignupForm() {
       action={siteConfig.substack.subscribeUrl}
       aria-labelledby="signup-label"
     >
-      <p id="signup-label">Hear when we launch</p>
+      <p id="signup-label">Get launch updates</p>
       <div className="signup-row">
         <input
           type="email"

@@ -1,6 +1,6 @@
 # Lunaciro site
 
-Coming-soon landing page for [Lunaciro](https://lunaciro.com): games, tools, and creative projects. Built with Vite, React and TypeScript, deployed to GitHub Pages.
+Coming-soon landing page for [Lunaciro](https://lunaciro.com): independent games and creative tools. Built with Vite, React and TypeScript, deployed to GitHub Pages.
 
 ## Commands
 
